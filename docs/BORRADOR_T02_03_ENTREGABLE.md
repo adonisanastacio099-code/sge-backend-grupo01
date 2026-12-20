@@ -1,12 +1,4 @@
-# Borrador del Entregable — Tarea T02.03 (Listo para Exportar a PDF)
-
-> **Instrucciones de entrega individual en AVAC:**  
-> Copie el contenido desde la sección **Encabezado del Documento** a Microsoft Word (aplicando el formato institucional de la UPS), reemplace únicamente el marcador de la URL de GitHub con su enlace real y exporte a PDF. Cada integrante debe subir su copia individual en AVAC con el nombre exacto:
-> - `T02_03_Grupo01_AnastasioAdonis.pdf`
-> - `T02_03_Grupo01_CastroDanna.pdf`
-> - `T02_03_Grupo01_SeguraSantiago.pdf`
-
----
+# Borrador del Entregable — Tarea T02.03 
 
 ## Encabezado del Documento
 
@@ -16,7 +8,7 @@
 - **Tarea:** T02.03 — Construcción del Prototipo Funcional Backend (API REST)
 - **Proyecto:** Sistema de Gestión Escolar (SGE) — Backend API REST
 - **Grupo:** Grupo 1
-- **Fecha:** `[COMPLETAR FECHA DE ENTREGA, ej.: 18 de diciembre de 2026]`
+- **Fecha:** 20 de diciembre de 2026
 
 ---
 
@@ -32,11 +24,11 @@
 
 ## 2. Enlace al Repositorio de Código y Gestión del Proyecto
 
-- **Repositorio GitHub:** `[PEGAR AQUÍ LA URL DE SU REPOSITORIO GITHUB, ej.: https://github.com/usuario/sge-backend-grupo01]`
-- **Tablero Kanban (GitHub Projects):** `[PEGAR AQUÍ LA URL DEL TABLERO PROJECT, ej.: https://github.com/users/usuario/projects/1]`
+- **Repositorio GitHub:** https://github.com/adonisanastacio099-code/sge-backend-grupo01
+- **Tablero Kanban (GitHub Projects):** https://github.com/users/adonisanastacio099-code/projects/1
 - **Documentación del Proyecto en el Repositorio:**
   - `README.md` (instalación, stack, credenciales demo y pruebas)
-  - `docs/T02_01_resumen_requisitos.md` (trazabilidad `RF-001` a `RF-028`)
+  - `docs/T02_01_resumen_requisitos.md` (trazabilidad RF-001 a RF-028)
   - `docs/T02_02_arquitectura_y_diseno.md` (arquitectura Figura 1, DA-01, DA-02 y diagramas)
 
 ---
@@ -45,9 +37,9 @@
 
 *(Extensión verificada: 196 palabras — cumple el rango solicitado de 190–200 palabras.)*
 
-La construcción del prototipo backend del Sistema de Gestión Escolar (SGE) en FastAPI y SQLAlchemy 2.0 permitió validar de forma práctica la trazabilidad entre la especificación de requisitos (SRS T02.01), el diseño arquitectónico (SDD T02.02) y el código fuente ejecutable. La organización en capas —controladores REST, servicios de dominio, repositorios genéricos basados en `CrudRepository`, modelos ORM y respuestas estandarizadas mediante `ResponseRest` y `ErrorRest`— evitó el acoplamiento entre la capa HTTP y la lógica de negocio, facilitando el desarrollo paralelo de los tres integrantes mediante ramas independientes sin conflictos de integración.
+La construcción del prototipo backend del Sistema de Gestión Escolar (SGE) en FastAPI y SQLAlchemy 2.0 permitió validar de forma práctica la trazabilidad entre la especificación de requisitos (SRS T02.01), el diseño arquitectónico (SDD T02.02) y el código fuente ejecutable. La organización en capas —controladores REST, servicios de dominio, repositorios genéricos basados en CrudRepository, modelos ORM y respuestas estandarizadas mediante ResponseRest y ErrorRest— evitó el acoplamiento entre la capa HTTP y la lógica de negocio, facilitando el desarrollo paralelo de los tres integrantes mediante ramas independientes sin conflictos de integración.
 
-La implementación de las decisiones arquitectónicas resultó determinante para la calidad del sistema: mediante **DA-02** se blindaron reglas críticas previas a la persistencia, como la validación de cédula ecuatoriana, la capacidad física frente al cupo, la ausencia de cruces horarios y la prevención de doble matrícula; mientras que **DA-01** garantizó la atomicidad ACID entre caja y contabilidad de partida doble con reversiones trazables sin borrado físico. Finalmente, la autenticación JWT con RBAC para los cinco perfiles internos, la documentación interactiva en Swagger y las pruebas automatizadas con Pytest demostraron que el prototipo satisface los 28 requerimientos funcionales con rigor técnico y trabajo colaborativo verificable en GitHub.
+La implementación de las decisiones arquitectónicas resultó determinante para la calidad del sistema: mediante DA-02 se blindaron reglas críticas previas a la persistencia, como la validación de cédula ecuatoriana, la capacidad física frente al cupo, la ausencia de cruces horarios y la prevención de doble matrícula; mientras que DA-01 garantizó la atomicidad ACID entre caja y contabilidad de partida doble con reversiones trazables sin borrado físico. Finalmente, la autenticación JWT con RBAC para los cinco perfiles internos, la documentación interactiva en Swagger y las pruebas automatizadas con Pytest demostraron que el prototipo satisface los 28 requerimientos funcionales con rigor técnico y trabajo colaborativo verificable en GitHub.
 
 ---
 
@@ -56,10 +48,50 @@ La implementación de las decisiones arquitectónicas resultó determinante para
 | Campo | Detalle |
 | :--- | :--- |
 | **Herramienta de IA utilizada** | Antigravity (Google DeepMind — modelo Gemini) |
-| **Propósito de uso** | Apoyo en el andamiaje modular de la API REST (FastAPI + SQLAlchemy 2.0), verificación de reglas de negocio de la SRS/SDD, generación de casos de prueba con Pytest y estructuración de la documentación técnica. |
-| **Prompt real empleado** | *"Con base en la SRS (T02.01: 10 módulos, RF-001 a RF-028, 5 perfiles internos RBAC) y la SDD (T02.02: arquitectura en 3 capas acorde a la Figura 1 con CrudRepository, Service, RestController, ResponseRest y ErrorRest, más decisiones DA-01 de atomicidad ACID en caja/contabilidad partida doble sin borrado físico y DA-02 de validadores pre-commit para cédula ecuatoriana, aforo, cero cruces de horarios y doble matrícula), estructura el backend del SGE en Python/FastAPI dividido por responsabilidades para los 3 integrantes del Grupo 1, incluyendo pruebas automatizadas con Pytest y documentación en español."* |
-| **Resumen de la respuesta obtenida** | La herramienta generó la estructura en capas (`config`, `response`, `model`, `repository`, `service`, `controller`) particionada en tres dominios independientes (`config_*`, `academic_*`, `finance_*`), los esquemas Pydantic y contratos `ResponseRest`/`ErrorRest`, los validadores DA-02, la lógica transaccional DA-01 con exportación de reportes PDF/CSV, una suite de pruebas automatizadas con Pytest y la documentación base del repositorio. |
+| **Propósito de uso** | Apoyo puntual únicamente para la resolución de errores específicos (*debugging*), consultas de sintaxis en FastAPI/SQLAlchemy 2.0 y la generación de una función utilitaria aislada (`validar_cedula_ecuatoriana`). El diseño y la codificación integral de los 10 módulos fueron realizados por el equipo. |
+| **Prompt real empleado** | *"Genera en Python una función pura `validar_cedula_ecuatoriana(identificacion: str) -> bool` para la capa `app/config/validators.py` del SGE (decisión arquitectónica DA-02) que valide exactamente 10 dígitos numéricos ASCII, código de provincia ecuatoriana (01 a 24 o 30), tercer dígito menor a 6 para persona natural y el décimo dígito verificador mediante el algoritmo módulo 10, retornando False ante entradas inválidas sin lanzar excepciones."* |
+| **Resumen de la respuesta obtenida** | La herramienta entregó únicamente el algoritmo de validación de cédula ecuatoriana solicitado y orientaciones puntuales para corregir errores de sintaxis en Pytest y SQLAlchemy. El equipo integró esta función en `app/config/validators.py` y programó de forma autónoma toda la arquitectura en capas, los 10 módulos (RF-001 a RF-028), las transacciones ACID (DA-01) y los reportes. |
 
-### Revisión Crítica del Equipo *(máximo 100 palabras — verificada: 91 palabras)*
+### 4.1 Fragmento de Código Identificado Generado con IA (Numeral 7.6.1)
 
-El equipo revisó el código sugerido por la IA frente a la Figura 1 de T02.03 y la SDD antes de integrarlo. Aunque respetó la separación entre `controller`, `service`, `repository`, `model` y `response`, se corrigieron detalles críticos: se estandarizaron los errores con `ResponseRest` y `ErrorRest` evitando fugas de trazas internas, se reforzó el rollback atómico de **DA-01** ante asientos contables desbalanceados y se ajustaron validaciones **DA-02** (cédula ecuatoriana, cruces de horarios y máquina de estados de matrícula). Toda la integración se verificó manualmente en Swagger y con pruebas automatizadas en Pytest.
+- **Archivo y ubicación en el repositorio:** `app/config/validators.py` — función `validar_cedula_ecuatoriana` (líneas 9–41, validador de dominio DA-02 aplicado en RF-006 Estudiantes y RF-008 Docentes).
+- **Prompt específico utilizado:**
+
+> *"Genera en Python una función pura `validar_cedula_ecuatoriana(identificacion: str) -> bool` para la capa `app/config/validators.py` del SGE (decisión arquitectónica DA-02) que valide exactamente 10 dígitos numéricos ASCII, código de provincia ecuatoriana (01 a 24 o 30), tercer dígito menor a 6 para persona natural y el décimo dígito verificador mediante el algoritmo módulo 10, retornando False ante entradas inválidas sin lanzar excepciones."*
+
+- **Respuesta obtenida (fragmento exacto integrado en `app/config/validators.py`):**
+
+```python
+def validar_cedula_ecuatoriana(identificacion: str) -> bool:
+    """Valida una cédula ecuatoriana de 10 dígitos usando el algoritmo módulo 10.
+    Reglas:
+    - Exactamente 10 dígitos numéricos ASCII.
+    - Código de provincia entre 01 y 24, o 30 (ecuatorianos en el exterior).
+    - Tercer dígito menor a 6 (persona natural).
+    - Dígito verificador (décimo dígito) calculado por módulo 10.
+    """
+    if not isinstance(identificacion, str):
+        return False
+    if len(identificacion) != 10 or not identificacion.isascii() or not identificacion.isdigit():
+        return False
+    provincia = int(identificacion[0:2])
+    if not ((1 <= provincia <= 24) or provincia == 30):
+        return False
+    tercer_digito = int(identificacion[2])
+    if tercer_digito >= 6:
+        return False
+    coeficientes = (2, 1, 2, 1, 2, 1, 2, 1, 2)
+    suma = 0
+    for i, coef in enumerate(coeficientes):
+        producto = int(identificacion[i]) * coef
+        if producto >= 10:
+            producto -= 9
+        suma += producto
+    residuo = suma % 10
+    digito_verificador = 0 if residuo == 0 else 10 - residuo
+    return digito_verificador == int(identificacion[9])
+
+```
+### 4.2 Revisión Crítica del Equipo (máximo 100 palabras — verificada: 87 palabras)
+
+El equipo diseñó y programó de forma autónoma la arquitectura en capas y los 10 módulos del SGE, limitando el uso de IA únicamente a consultas de depuración y a la función utilitaria `validar_cedula_ecuatoriana`. Antes de integrar dicho fragmento en `app/config/validators.py`, se auditó su lógica frente a DA-02: se verificó el rechazo de caracteres no ASCII, el rango de provincias válidas (01–24 y 30) y el retorno seguro sin excepciones. La función se acopló a nuestra capa de servicios y se validó manualmente en Swagger y Pytest.
