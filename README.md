@@ -20,7 +20,6 @@ El **SGE Backend** implementa un servicio API REST en **Python + FastAPI + SQLAl
 
 - **[Resumen de Requisitos — SRS (T02.01)](docs/T02_01_resumen_requisitos.md):** Propósito, alcance (10 módulos), 5 perfiles internos RBAC y matriz completa de trazabilidad de `RF-001` a `RF-028`.
 - **[Arquitectura y Diseño — SDD (T02.02)](docs/T02_02_arquitectura_y_diseno.md):** Stakeholders, arquitectura en 3 capas, correspondencia con la Figura 1 de T02.03, decisiones `DA-01` y `DA-02`, y diagramas Mermaid.
-- **[Guía de Colaboración GitHub + Visual Studio Code](docs/GUIA_GITHUB_VSCODE_EQUIPO.md):** Instructivo paso a paso para repositorio, Issues, Project Kanban, ramas, Pull Requests, Code Review e Insights.
 - **[Borrador del Entregable T02.03](docs/BORRADOR_T02_03_ENTREGABLE.md):** Plantilla lista para exportar a PDF con conclusiones y declaración de uso de IA.
 
 ---
@@ -90,7 +89,6 @@ sge-backend-t02-03/
 ├── docs/
 │   ├── T02_01_resumen_requisitos.md
 │   ├── T02_02_arquitectura_y_diseno.md
-│   ├── GUIA_GITHUB_VSCODE_EQUIPO.md
 │   └── BORRADOR_T02_03_ENTREGABLE.md
 ├── tests/                                   # Pruebas automatizadas con Pytest
 ├── .env.example                             # Plantilla de variables de entorno
