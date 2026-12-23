@@ -14,6 +14,22 @@ def validar_cedula_ecuatoriana(identificacion: str) -> bool:
     - Código de provincia entre 01 y 24, o 30 (ecuatorianos en el exterior).
     - Tercer dígito menor a 6 (persona natural).
     - Dígito verificador (décimo dígito) calculado por módulo 10.
+
+    Ejemplos (doctest):
+    >>> validar_cedula_ecuatoriana("1710034065")
+    True
+    >>> validar_cedula_ecuatoriana("1710034040")
+    True
+    >>> validar_cedula_ecuatoriana("3010034068")
+    True
+    >>> validar_cedula_ecuatoriana("1710034064")
+    False
+    >>> validar_cedula_ecuatoriana("0010034065")
+    False
+    >>> validar_cedula_ecuatoriana("1760034065")
+    False
+    >>> validar_cedula_ecuatoriana("171003406")
+    False
     """
     if not isinstance(identificacion, str):
         return False
@@ -42,7 +58,20 @@ def validar_cedula_ecuatoriana(identificacion: str) -> bool:
 
 
 def validar_correo(correo: str) -> bool:
-    """Valida el formato básico de un correo electrónico (usuario@dominio.tld)."""
+    """Valida el formato básico de un correo electrónico (usuario@dominio.tld).
+
+    Ejemplos (doctest):
+    >>> validar_correo("admin@ups.edu.ec")
+    True
+    >>> validar_correo("usuario.prueba+1@colegio.ec")
+    True
+    >>> validar_correo("correo_sin_arroba.com")
+    False
+    >>> validar_correo("usuario@dominio..com")
+    False
+    >>> validar_correo("usuario@dominio")
+    False
+    """
     if not isinstance(correo, str):
         return False
     correo_limpio = correo.strip()
@@ -55,7 +84,20 @@ def validar_correo(correo: str) -> bool:
 
 
 def validar_codigo_cuenta_jerarquico(codigo: str) -> bool:
-    """Valida un código contable jerárquico de dígitos separados por puntos (ej. 1, 1.1, 1.1.01)."""
+    """Valida un código contable jerárquico de dígitos separados por puntos (ej. 1, 1.1, 1.1.01).
+
+    Ejemplos (doctest):
+    >>> validar_codigo_cuenta_jerarquico("1")
+    True
+    >>> validar_codigo_cuenta_jerarquico("1.1.01")
+    True
+    >>> validar_codigo_cuenta_jerarquico("1..01")
+    False
+    >>> validar_codigo_cuenta_jerarquico("1.1.")
+    False
+    >>> validar_codigo_cuenta_jerarquico("A.1")
+    False
+    """
     if not isinstance(codigo, str):
         return False
     return bool(_HIERARCHICAL_ACCOUNT_REGEX.match(codigo))
