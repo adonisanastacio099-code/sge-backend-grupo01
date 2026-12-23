@@ -7,3 +7,5 @@ python-dotenv
 fpdf2
 pytest
 httpx
+coverage
+pytest-cov
