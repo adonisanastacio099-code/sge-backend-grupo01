@@ -1,6 +1,6 @@
 # Sistema de Gestión Escolar (SGE) — Backend API REST
 
-Proyecto integrador de la asignatura **Ingeniería de Software** (Tarea **T02.03 — Construcción del Prototipo Funcional Backend**), desarrollado por el **Grupo 1** de la **Universidad Politécnica Salesiana (UPS)**, periodo académico 2027.
+Proyecto integrador de la asignatura **Ingeniería de Software** (Tarea **T02.03 — Construcción del Prototipo Funcional Backend** y **T02.04 — Pruebas Unitarias y Cobertura**), desarrollado por el **Grupo 1** de la **Universidad Politécnica Salesiana (UPS)**, periodo académico 2027.
 
 El **SGE Backend** implementa un servicio API REST en **Python + FastAPI + SQLAlchemy 2.0** que cubre los **10 módulos funcionales** y los **28 requerimientos funcionales (`RF-001` a `RF-028`)** especificados en la SRS (`T02.01`), respetando la arquitectura en capas y las decisiones arquitectónicas críticas (`DA-01` y `DA-02`) definidas en la SDD (`T02.02`).
 
@@ -10,7 +10,7 @@ El **SGE Backend** implementa un servicio API REST en **Python + FastAPI + SQLAl
 
 | # | Integrante | Rol en el Proyecto | Rama Git | Módulos y Requerimientos |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | **Anastasio Montalván Adonis Ariel** | Líder de Repositorio & Desarrollador Backend | `feature/configuracion-personas` | Infraestructura base (`config/`, `response/`, `base_repository.py`, `main.py`) + **Mód. 1** Configuración (`RF-001`–`RF-005`), **Mód. 2** Inscripciones/Estudiantes (`RF-006`–`RF-007`), **Mód. 3** Docentes (`RF-008`–`RF-009`) |
+| 1 | **Anastacio Montalván Adonis Ariel** | Líder de Repositorio & Desarrollador Backend | `feature/configuracion-personas` | Infraestructura base (`config/`, `response/`, `base_repository.py`, `main.py`) + **Mód. 1** Configuración (`RF-001`–`RF-005`), **Mód. 2** Inscripciones/Estudiantes (`RF-006`–`RF-007`), **Mód. 3** Docentes (`RF-008`–`RF-009`) |
 | 2 | **Castro Burbano Danna Emilia** | Desarrolladora Backend | `feature/academico-horarios-certificados` | **Mód. 4** Planes de Estudio (`RF-010`–`RF-012`), **Mód. 5** Oferta de Grupos y Horarios con validador DA-02 (`RF-013`–`RF-016`), **Mód. 6** Calificaciones (`RF-017`), **Mód. 8** Certificados API Externa (`RF-021`) |
 | 3 | **Segura Olaya Santiago Roberto** | Desarrollador Backend | `feature/matriculas-finanzas-reportes` | **Mód. 7** Matrículas (máquina de estados) y Rubros (`RF-018`–`RF-020`), **Mód. 9** Pagos, Comprobantes, Caja y Contabilidad ACID DA-01 (`RF-022`–`RF-024`), **Mód. 10** Reportes PDF/CSV/JSON (`RF-025`–`RF-028`) |
 
@@ -20,7 +20,7 @@ El **SGE Backend** implementa un servicio API REST en **Python + FastAPI + SQLAl
 
 - **[Resumen de Requisitos — SRS (T02.01)](docs/T02_01_resumen_requisitos.md):** Propósito, alcance (10 módulos), 5 perfiles internos RBAC y matriz completa de trazabilidad de `RF-001` a `RF-028`.
 - **[Arquitectura y Diseño — SDD (T02.02)](docs/T02_02_arquitectura_y_diseno.md):** Stakeholders, arquitectura en 3 capas, correspondencia con la Figura 1 de T02.03, decisiones `DA-01` y `DA-02`, y diagramas Mermaid.
-- **[Borrador del Entregable T02.03](docs/BORRADOR_T02_03_ENTREGABLE.md):** Plantilla lista para exportar a PDF con conclusiones y declaración de uso de IA.
+- **[Borrador del Entregable T02.03](docs/BORRADOR_T02_03_ENTREGABLE.md):** Documento entregable de la Tarea T02.03 con conclusiones y declaración de uso de IA.
 
 ---
 
@@ -33,7 +33,7 @@ El **SGE Backend** implementa un servicio API REST en **Python + FastAPI + SQLAl
 - **Seguridad:** Autenticación JWT (HS256), contraseñas hasheadas con PBKDF2-HMAC-SHA256, control de acceso basado en roles (RBAC) para 5 perfiles internos y `X-API-Key` para integración externa (`RF-021`)
 - **Documentación Interactiva:** OpenAPI 3.1 / Swagger UI (`/docs`) y ReDoc (`/redoc`)
 - **Generación de Reportes:** `fpdf2` (exportación PDF) y `csv` estándar (exportación CSV)
-- **Pruebas Automatizadas:** Pytest + HTTPX (`TestClient`)
+- **Pruebas Automatizadas:** Pytest + HTTPX (`TestClient`), `doctest`, `unittest`, `unittest.mock` y `coverage.py`
 
 ---
 
@@ -60,7 +60,7 @@ El proyecto implementa estrictamente el patrón arquitectónico en capas estable
 ## Estructura del Proyecto
 
 ```text
-sge-backend-t02-03/
+sge-backend-grupo01/
 ├── app/
 │   ├── main.py                              # Punto de entrada FastAPI, handlers globales y seed inicial
 │   ├── config/
@@ -89,13 +89,16 @@ sge-backend-t02-03/
 ├── docs/
 │   ├── T02_01_resumen_requisitos.md
 │   ├── T02_02_arquitectura_y_diseno.md
-│   └── BORRADOR_T02_03_ENTREGABLE.md
-├── tests/                                   # Pruebas automatizadas con Pytest
+│   ├── BORRADOR_T02_03_ENTREGABLE.md
+│   ├── T02_04_pruebas_y_cobertura.md
+│   └── BORRADOR_T02_04_ENTREGABLE.md
+├── scripts/
+│   └── run_coverage.ps1                     # Ejecución de pruebas y reportes de cobertura
+├── tests/                                   # Pruebas automatizadas E2E y unitarias (tests/unit/)
 ├── .env.example                             # Plantilla de variables de entorno
 ├── .gitignore
 ├── requirements.txt
 └── README.md
-```
 
 ---
 
@@ -175,3 +178,25 @@ pytest -v
 ```
 
 La suite de pruebas verifica los flujos principales, el control de acceso RBAC, las validaciones de dominio **DA-02** (cédula, capacidad de aula, cruces de horarios, doble matrícula), la transaccionalidad ACID **DA-01** (caja + partida doble + reversión sin borrado físico) y la generación de reportes PDF/CSV.
+
+## Pruebas Unitarias y Cobertura (T02.04)
+
+Para la Tarea T02.04, el proyecto incorpora una suite dedicada de pruebas unitarias en tests/unit/ utilizando los 5 frameworks de Python requeridos (doctest, unittest, pytest, unittest.mock y coverage.py).
+
+**Comandos de ejecución (Windows PowerShell en VS Code)**
+
+# Activar entorno virtual e instalar dependencias (incluye coverage y pytest-cov)
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# Ejecutar únicamente las pruebas unitarias (incluye doctests en app/config/validators.py)
+.\.venv\Scripts\python.exe -m pytest tests/unit -v
+
+# Ejecutar el script completo de pruebas + cobertura (consola, HTML y XML)
+.\scripts\run_coverage.ps1
+
+# O ejecutar coverage.py paso a paso
+.\.venv\Scripts\python.exe -m coverage run -m pytest -v
+.\.venv\Scripts\python.exe -m coverage report -m
+.\.venv\Scripts\python.exe -m coverage html
+Start-Process .\htmlcov\index.html
